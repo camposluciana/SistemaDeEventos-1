@@ -1,10 +1,10 @@
+using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Models;
 using Npgsql; // Mantenha esta referência
 using SistemaDeEventos.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Configuração do DbContext
 builder.Services.AddDbContext<EventosContext>(options => 
     options.UseNpgsql("Host=localhost;Port=5432;Database=eventos;Username=postgres"));
 
@@ -18,9 +18,9 @@ builder.Services.AddSwaggerGen(c =>
     });
 });
 
+
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
@@ -30,5 +30,8 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseAuthorization();
 app.MapControllers();
+
+// Endpoint de teste simples
+app.MapGet("/hello", () => "Olá, Sistema de Eventos está funcionando!");
 
 app.Run();
