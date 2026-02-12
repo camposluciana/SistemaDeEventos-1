@@ -16,4 +16,6 @@ public partial class Rating
     public virtual Order Order { get; set; } = null!;
 
     public virtual User User { get; set; } = null!;
+    public Guid Id { get; internal set; }
+    public Guid EventId { get; internal set; }
 }

@@ -1,6 +1,14 @@
 namespace SistemaDeEventos;
 
+using SistemaDeEventos.DTOs.User;
+using SistemaDeEventos.Models;
+
 public interface IUserService
 {
-    public List<UserRespondeDTO> GetAllUsers();
+    Task<List<UserResponseDTO>> GetAllUsers();
+    Task<UserResponseDTO> GetUserById(Guid id);
+    Task<UserResponseDTO> UpdateUser(Guid id, string name, string email, string password);
+    Task<UserResponseDTO> CreateUser(string name, string email, string password);
 }
+
+

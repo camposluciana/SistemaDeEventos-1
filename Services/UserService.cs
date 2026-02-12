@@ -1,6 +1,8 @@
+using SistemaDeEventos;
+using SistemaDeEventos.DTOs.User;
 using SistemaDeEventos.Models;
 
-public class UserService
+public class UserService 
 {
     private readonly IUserRepository _userRepository;
 
@@ -9,14 +11,73 @@ public class UserService
         _userRepository = userRepository;
     }
 
-    public List<UserRespondeDTO> GetAllUsers()
+    public async Task<UserResponseDTO> CreateUser(string name, string email, string password)
     {
-        var users = _userRepository.GetAllUsers();
-        return users.Select(u => new UserRespondeDTO
+        var user = new User
         {
-            Id = u.Id,
-            Name = u.Name,
-            Email = u.Email
-        }).ToList();
+            Id = Guid.NewGuid(),
+            Name = name,
+            Email = email,
+            Password = password
+        };
+
+        await _userRepository.AddUser(user);
+
+        return new UserResponseDTO
+        {
+            Id = user.Id,
+            Name = user.Name,
+            Email = user.Email
+        };
+    }
+
+    public async Task<List<UserResponseDTO>> GetAllUsers()
+    {
+        var users = await _userRepository.GetAllUsers();
+        return users.Select(user => new UserResponseDTO
+        {
+            Id = user.Id,
+            Name = user.Name,
+            Email = user.Email
+        }).ToList(); 
+    }
+
+    public async Task<UserResponseDTO> GetUserById(Guid id)
+    {
+        var user = await _userRepository.GetUserById(id);
+        if (user == null)
+        {
+            throw new Exception("User not found");
+        }
+
+        return new UserResponseDTO
+        {
+            Id = user.Id,
+            Name = user.Name,
+            Email = user.Email
+        };
+    }
+
+    public async Task<UserResponseDTO> UpdateUser(Guid id, string name, string email, string password)
+    {
+        var user = await _userRepository.GetUserById(id);
+        if (user == null)
+        {
+            throw new Exception("User not found");
+        }
+
+        user.Name = name;
+        user.Email = email;
+        user.Password = password;
+
+        await _userRepository.UpdateUser(user);
+
+        return new UserResponseDTO
+        {
+            Id = user.Id,
+            Name = user.Name,
+            Email = user.Email
+        };
     }
 }
+

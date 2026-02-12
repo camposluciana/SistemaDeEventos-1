@@ -4,10 +4,9 @@ namespace SistemaDeEventos;
 
 public interface IUserRepository
 {
-    public List<User> GetAllUsers();
-    public User GetUserById(int id);
-    public void AddUser(User user);
-    public void UpdateUser(User user);
-    public void DeleteUser(User user); 
-
+    Task<List<User>> GetAllUsers();
+    Task<User?> GetUserById(Guid id);
+    Task AddUser(User user);
+    Task UpdateUser(User user);
+    Task DeleteUser(User user);
 }

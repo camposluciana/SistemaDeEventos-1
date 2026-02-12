@@ -22,4 +22,5 @@ public partial class User
     public virtual ICollection<Rating> Ratings { get; set; } = new List<Rating>();
 
     public virtual ICollection<Ticket> Tickets { get; set; } = new List<Ticket>();
+    public string Password { get; internal set; }
 }

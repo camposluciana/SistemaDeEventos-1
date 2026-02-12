@@ -1,4 +1,5 @@
 using SistemaDeEventos.Models;
+using SistemaDeEventosDTO;
 using System.Threading.Tasks;
 namespace SistemaDeEventos;
 
@@ -8,4 +9,6 @@ public interface IOrderRepository
     Task<User?> GetUserByIdAsync(int userId);
     Task<Ticket?> GetTicketByIdAsync(int ticketId);
     Task<Order?> GetOrderByIdAsync(int orderId);
-    }
+    Task AddAsync(Order order);
+    Task<IEnumerable<object>> GetAllAsync();
+}
